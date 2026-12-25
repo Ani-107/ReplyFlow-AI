@@ -2,8 +2,7 @@
 
 **[Read the three-page portfolio case study (PDF)](docs/portfolio/ReplyFlow-AI-Case-Study.pdf)** · [How I built it](docs/portfolio/README.md) · [Run locally](#run-locally) · [Explore the documentation](docs/README.md)
 
-**Mekala Anirudh Yadav** · [@Ani-107](https://github.com/Ani-107) · AI product management, solutions engineering and forward-deployed engineering
-
+**Mekala Anirudh Yadav** · [@Ani-107](https://github.com/Ani-107) 
 I built ReplyFlow AI to explore a question for small service businesses. **How can a coordinator reply faster without promising a price, appointment or refund they cannot authorize?**
 
 The prototype brings customer email, business policies and human approval into one workspace. I used AI coding tools to develop the application, write regression tests and investigate failures. I chose BrightNest, a fictional cleaning company, so I could test sensitive situations without handling customer data.
@@ -14,13 +13,6 @@ The prototype brings customer email, business policies and human approval into o
 
 *The first two requests illustrate the product decision. A coordinator can review a quote request. An unconfirmed Saturday booking needs a manager to check the date.*
 
-## My contribution
-
-| Perspective | Decision I made | Evidence |
-| --- | --- | --- |
-| **AI Product Manager** | I prioritized a useful first reply with human review. I defined a pilot around response time, workload and unauthorized commitments. | [Product requirements](docs/product-requirements.md) · [Success measures](docs/business-impact-metrics.md) |
-| **AI Solutions Engineer** | I connected the inbox to versioned business guidance so staff can check the basis for a suggested reply. | [Retrieval design](docs/rag-architecture.md) · [Policy catalog](data/knowledge.json) |
-| **Forward Deployed Engineer** | I reproduced an approval gap, moved a safety check earlier and tested how the workflow behaves when two reviewers act at once. | [Date regression](services/test_audit.py) · [Concurrent approvals](services/test_reviews.py) |
 
 ## How I built it
 
