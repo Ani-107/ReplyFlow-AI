@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "primary": 500,
+  "splits": {
+    "development": 300,
+    "validation": 100,
+    "test": 100
+  },
+  "categories": {
+    "Pricing": 60,
+    "Booking": 60,
+    "Rescheduling": 40,
+    "Cancellation": 40,
+    "Complaint": 50,
+    "Payment": 40,
+    "Service information": 50,
+    "Follow-up": 40,
+    "Multiple requests": 40,
+    "Ambiguous": 40,
+    "Spam": 40
+  }
+}

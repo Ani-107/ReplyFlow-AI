@@ -1,0 +1,3 @@
+# Response
+On unexpected billing, access, sensitive logs or delivery, restrict ingress immediately. Enable maintenance, set AI_DISABLED=true, revoke the affected credentials, retain only redacted IDs and times and contact the authorized incident owner. Verify provider and audit activity. Do not retry ambiguous writes. Restore only after independent approval and repeat tenant and delivery checks.
+For repeated database or Auth errors check readiness, role grants, issuer, configured origin, CA and statement timeouts. Fail closed on expired credentials. For failed retrieval check document approval, indexing and fingerprint. For failed evaluation refresh the offline evidence first. Report impact, mitigation and follow-up actions without copying customer content.

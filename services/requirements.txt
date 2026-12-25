@@ -1,0 +1,9 @@
+fastapi==0.162.5
+pydantic==2.12.5
+uvicorn==0.40.0
+pytest==8.4.2
+httpx==0.28.1
+psycopg2-binary==2.9.12
+openai==1.109.1
+tzdata==2025.3
+pypdf==7.4.2

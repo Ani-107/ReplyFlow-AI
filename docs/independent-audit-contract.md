@@ -1,0 +1,3 @@
+Visitor mode is read-only for knowledge management and review settings. A visitor sees the same permissions the API enforces. Local authoring and authenticated role controls remain available. Tour navigation binds the designated sample, even after opening a different inquiry. The test harness should not retain synthetic workspaces after successful runs.
+Unresolved weekday windows on high-impact inquiries must prevent fixture approval, ordinary approval, reminders and automated follow-ups even before analysis. Editing and rejection remain available. Explicit escalation permits the standard neutral manager acknowledgment only.
+ Natural-language contact refusals suppress reminders, refund phrasing requires manager review, and written room counts must parse without error.

@@ -1,0 +1,2 @@
+# Phase 5 contract
+Authenticated /api/knowledge manages immutable versions, approval and transactionally published indexes. /api/rag retrieves ranked evidence and validates saved drafts. A draft binds to its tenant's current index fingerprint. Missing, changed or expired evidence must fail closed. Only managers publish. Evaluation labels remain outside runtime. Mock mode uses local feature vectors. Paid embedding and generation require explicit consent.

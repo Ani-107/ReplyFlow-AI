@@ -1,0 +1,2 @@
+# Approval contract
+An assigned reviewer must submit the current version and every applicable check. The server derives identity, risk, validation and content. A sensitive approval selects only the safe acknowledgment and requires the manager role. No transition authorizes transport. History is append-only. Return, restore and content edits create a new revision. Expiry and evidence changes fail closed on use.

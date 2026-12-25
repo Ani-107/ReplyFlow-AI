@@ -1,0 +1,118 @@
+{
+  "query": "Cancellation policy cancellation policy",
+  "semantic": [
+    "BN-08",
+    "BN-10",
+    "BN-09",
+    "BN-16",
+    "BN-01",
+    "BN-02",
+    "BN-03",
+    "BN-04",
+    "BN-05",
+    "BN-06"
+  ],
+  "keyword": [
+    "BN-08",
+    "BN-10",
+    "BN-09",
+    "BN-16",
+    "BN-01",
+    "BN-15"
+  ],
+  "combined": [
+    "BN-08",
+    "BN-10",
+    "BN-09",
+    "BN-16",
+    "BN-01",
+    "BN-15",
+    "BN-02",
+    "BN-03",
+    "BN-04",
+    "BN-05",
+    "BN-06"
+  ],
+  "sources": [
+    {
+      "code": "BN-08",
+      "version": 1,
+      "heading": "Cancellation policy",
+      "chunk_id": "2530c0678d4ac11f342434c8abb12f598879d0bc245dee90bc8f1f822198fe0e",
+      "title": "Cancellation policy",
+      "section": "Policies",
+      "effective": "2026-01-01",
+      "expires": null,
+      "excerpt": "Verify booking reference, scheduled start and requester. At least 24 hours before the start, cancellation has no change fee. With less notice a manager may assess up to $35 once per visit. A fee is never automatic.\n\nUse Pacific local appointment time to establish the instant, then compare elapsed hours. A request does not cancel a booking. Scheduling must issue written confirmation. Route disputes to BN-09.",
+      "rank": 1,
+      "score": 0.032787
+    },
+    {
+      "code": "BN-10",
+      "version": 1,
+      "heading": "Rescheduling policy",
+      "chunk_id": "fb550e07bd589a432def45af9f60e57743203dfa081648c4b402286e8ec14ea8",
+      "title": "Rescheduling policy",
+      "section": "Policies",
+      "effective": "2026-01-01",
+      "expires": null,
+      "excerpt": "Verify booking reference and original appointment. Ask for an alternative time window. Apply exactly the BN-08 notice threshold and single fee cap. Never stack rescheduling and cancellation charges for one visit.\n\nCheck the diary with scheduling. The original booking remains until a coordinator confirms the replacement in writing. Conflicting instructions require manager review.",
+      "rank": 2,
+      "score": 0.032258
+    },
+    {
+      "code": "BN-09",
+      "version": 1,
+      "heading": "Refund policy",
+      "chunk_id": "ded5a74984b1426689eee91fa888189f2e17f41dc502424ca4b09c18218eecb1",
+      "title": "Refund policy",
+      "section": "Policies",
+      "effective": "2026-01-01",
+      "expires": null,
+      "excerpt": "Send every refund, duplicate charge or billing dispute to Sam Ortiz. Request only a booking or invoice reference, disputed item and short reason. Never request card data. Acknowledge without accepting liability or guaranteeing reimbursement.\n\nManager reviews the record and communicates a decision. Approved refunds use the original payment method. No guaranteed amount, outcome or processing time. Damage also follows BN-13.",
+      "rank": 3,
+      "score": 0.031746
+    },
+    {
+      "code": "BN-16",
+      "version": 1,
+      "heading": "Payment policy",
+      "chunk_id": "a595054b2d68f554f6b55bfda2f7a3e584d56561c9d18f24ad1c54e9f7d56d74",
+      "title": "Payment policy",
+      "section": "Policies",
+      "effective": "2026-01-01",
+      "expires": null,
+      "excerpt": "Payment is due on receipt of the post-service invoice in USD. BrightNest accepts card payment through the invoice portal only. No deposit, cash, checks or transfers. Never send a fabricated link, collect card numbers or share another customer's invoice.\n\nVerify identity before releasing a duplicate invoice. Escalate suspected fraud, disputed charges and refunds under BN-09.",
+      "rank": 4,
+      "score": 0.03125
+    },
+    {
+      "code": "BN-01",
+      "version": 1,
+      "heading": "Business profile",
+      "chunk_id": "fb262415481e2125b5582ffadbd92fc3d6a6935aebaccd24c00123ed4106084e",
+      "title": "Business profile",
+      "section": "Company",
+      "effective": "2026-01-01",
+      "expires": null,
+      "excerpt": "BrightNest Cleaning Services is a fictional, locally operated residential and small-office cleaning team in the invented city of Alder Bay, Oregon. All contact details, staff, prices and rules in this library are synthetic.\n\nContact\nhello@brightnest.example \u2022 +1 503-555-0147\n18 Lantern Walk, Suite 2, Alder Bay, OR (fictional office, no walk-ins).\nOffice hours Monday\u2013Friday 08:00\u201318:00 and Saturday 09:00\u201314:00 Pacific. Closed Sunday. Hours do not imply openings.\n\nTeam\nAlex Morgan coordinates inquiries. Casey Lin schedules visits. Jules Reed leads field teams. Sam Ortiz manages complaints, refunds and policy exceptions. Robin West owns privacy and access decisions.\n\nCoverage and services\nMaplewood, Riverside, Oak Park, Lakeside, Midtown, Hillcrest and West End. Standard, deep, move-in/out, commercial office and approved extras only.\n\nBooking and tone\nCollect the details in BN-12. Check coverage and route to scheduling. A written confirmation follows staff review only. Use the customer's first name, plain language and a single clear next step. Acknowledge inconvenience, avoid blame, never collect access codes or card details by email and never promise a price or slot without authority.",
+      "rank": 5,
+      "score": 0.030769
+    }
+  ],
+  "state": "Grounded",
+  "citations": [
+    {
+      "code": "BN-08",
+      "version": 1,
+      "title": "Cancellation policy",
+      "heading": "Cancellation policy",
+      "chunk_id": "2530c0678d4ac11f342434c8abb12f598879d0bc245dee90bc8f1f822198fe0e",
+      "excerpt": "At least 24 hours before the start, cancellation has no change fee.",
+      "claim": "At least 24 hours before the start, cancellation has no change fee."
+    }
+  ],
+  "missing": [],
+  "answer": "At least 24 hours before the start, cancellation has no change fee.",
+  "review_required": true
+}

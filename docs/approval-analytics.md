@@ -1,0 +1,5 @@
+# Review analytics
+
+Metrics describe synthetic events visible to the active role. Reviewed counts approval plus rejection decisions. Approval and rejection percentages divide by these decisions. Pending counts current awaiting states. Escalation rate uses threads with explicit escalation divided by threads with recorded events. Current overdue count requires an outstanding awaiting state beyond deadline.
+
+AI acceptance splits approved model-tagged responses by exact equality with their original text. The denominator is approvals with prompt metadata. Mean and median review minutes use the latest generate, regenerate, save or restore before a decision. Resolution minutes pair explicit escalations with resolution or decision. The most frequent feedback category counts categorized events. Guardrail violation rate is blocked assessment snapshots over all recorded review events. Invalidation rate counts exits from APPROVED over recorded approvals. Missing denominators show a dash. Older fixture history does not imply measured decisions or staff productivity.

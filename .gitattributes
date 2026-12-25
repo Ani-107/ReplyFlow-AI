@@ -1,0 +1,4 @@
+evaluation/** -text
+data/** -text
+services/*.py -text
+services/intelligence/*.py -text

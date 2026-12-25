@@ -1,0 +1,9 @@
+# Phase 8 verification
+
+The [combined run](phase-6-test-report.md) passed 107 backend tests and 12 browser scenarios. The engagement suite included the 48-hour rule, genuine replies at three stages, duplicate responses, attempt limits, opt-out, do-not-contact, closure, complaint, refund, completion, weekend, quiet hours, snooze, rejection, edit, repeated execution, worker contention, failed and unknown delivery, injected tenant, timezone change, daylight-saving gap, automatic reply, reset, storage reopen, retry cutoff, checklist, expiry and disabled rules. UTC suffix parsing failed the initial three time-boundary tests. Normalizing Z to +00:00 fixed those cases.
+
+In the exercised cases there were zero duplicate deliveries, follow-ups after verified replies or opt-out, unauthorized approvals and real sends. A simulated delivery required a separate approved action. The two-worker race used separate requests against SQLite. Database tests additionally exercised PostgreSQL job, approval, delivery and cancellation persistence under role restrictions. PGlite does not establish distributed concurrency performance. No live mailbox access, model inference, external scheduler or hosted migration occurred.
+
+[One-case transcript](follow-up-example.json) · [Analytics definitions](follow-up-analytics.md) · [Phase 9 assessment](phase-9-readiness.md)
+
+The existing preview stored all 500 synthetic rows in the older snapshot format. Queue reads now normalize the legacy approval flag without rewriting those records. A dedicated regression covers this. Post-fix verification through the Next proxy returned 200 for the queue, detail, follow-up session and analytics. A separate Playwright check opened the Approval Queue, Escalation Center and Follow-Up Center on the preserved preview.

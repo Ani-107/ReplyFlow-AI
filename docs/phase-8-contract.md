@@ -1,0 +1,2 @@
+# Follow-up contract
+The existing reminder date is a staff task and cannot establish a successful delivery. An authenticated actor opens a separate synthetic session against authorized synthetic thread IDs. A simulated outbound event permits scheduling. Processing creates review work only. Approval binds actor, content, attempt, source version, policy and last outgoing ID. A separate explicit simulated delivery retries no ambiguous result. All mutations use a session revision. Reset rotates the session and preserves historical events. No mailbox integration.

@@ -1,0 +1,198 @@
+{
+  "simulated": true,
+  "example": {
+    "context": {
+      "previous": "25e61f9f-5bf6-4f02-8ef8-8937038bfa21",
+      "prior_messages": 0,
+      "prior_followups": 0,
+      "classification": "Pricing",
+      "missing": []
+    },
+    "subject": "Checking in about your cleaning inquiry",
+    "body": "Hi Olivia,\n\nI wanted to check in about your cleaning request. Do you have any questions about the estimate? No rush.\n\nBest,\nBrightNest Cleaning Services",
+    "reason": "Pricing",
+    "attempt": 1,
+    "checks": [
+      "Intent and customer details verified",
+      "Professional tone and no unauthorized commitments",
+      "Requirements addressed",
+      "Policy, pricing and availability verified"
+    ],
+    "next_action": "Review and approve before simulated delivery",
+    "risk": "Low",
+    "review_required": true,
+    "references": [
+      {
+        "id": "BN-02",
+        "title": "Pricing catalog",
+        "version": 1
+      }
+    ],
+    "revision": 1,
+    "simulated": true
+  },
+  "events": [
+    {
+      "id": "f50f3263-2b48-4cbd-ae79-32aaa880497c",
+      "action": "Original inquiry",
+      "at": "2026-12-25T14:25:14.331382+00:00",
+      "actor": "Olivia Bennett",
+      "reason": "Deep cleaning quote for a 3-bedroom home",
+      "status": "Received",
+      "simulated": true
+    },
+    {
+      "id": "a04ea2f7-b6cb-4b0a-abd6-80d29a39249c",
+      "at": "2027-01-04T18:00:00+00:00",
+      "actor": "Simulated classifier",
+      "action": "AI analysis",
+      "reason": "Pricing",
+      "status": "New",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "81a41115-667c-4088-9f64-6016a29cff38",
+      "at": "2027-01-04T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Employee response",
+      "reason": "Your requested estimate is ready for review. Do you have any questions?",
+      "status": "New",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "9dc0c24e-d36c-4126-b2e0-42476832904e",
+      "at": "2027-01-04T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Simulated delivery",
+      "reason": "Confirmed in mock provider only",
+      "status": "New",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "f02caaad-8bc9-4c30-8088-01e7fccba43e",
+      "at": "2027-01-04T18:00:00+00:00",
+      "actor": "Scheduler",
+      "action": "Follow-up scheduled",
+      "reason": "Pricing",
+      "status": "Upcoming",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "9796abaa-d6ac-42fd-a681-31b5deab65ad",
+      "at": "2027-01-06T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Simulation clock advanced",
+      "reason": "48 hours",
+      "status": "Due Today",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "2236b813-095a-4172-8966-a0222ea174e0",
+      "at": "2027-01-06T18:00:00+00:00",
+      "actor": "Scheduler",
+      "action": "Follow-up generated",
+      "reason": "Simulated draft v1",
+      "status": "Awaiting Approval",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "2250daa4-9ea3-4772-a04c-00b9a36248ca",
+      "at": "2027-01-06T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Employee approval",
+      "reason": "Revision 1",
+      "status": "Approved",
+      "attempt": 1,
+      "simulated": true,
+      "approval": {
+        "id": "b7c14725-3adf-4772-9bb1-f4405f7a2f6d",
+        "actor": "Demo reviewer",
+        "reviewer": {
+          "id": "local-reviewer",
+          "role": "MANAGER",
+          "organization": "brightnest"
+        },
+        "checks": [
+          "Intent and customer details verified",
+          "Professional tone and no unauthorized commitments",
+          "Requirements addressed",
+          "Policy, pricing and availability verified"
+        ],
+        "at": "2027-01-06T18:00:00+00:00",
+        "binding": "44188b6c0f21513a7b0a6d0a32446a158e36107c819c299b697665873bbed5b6"
+      }
+    },
+    {
+      "id": "63b7303d-1e10-43d3-957d-dcafccddde5b",
+      "at": "2027-01-06T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Follow-up delivered in simulation",
+      "reason": "Approved revision 1",
+      "status": "Completed",
+      "attempt": 1,
+      "simulated": true
+    },
+    {
+      "id": "5a3fbb6e-1a15-4bf4-8ce4-f0570300b197",
+      "at": "2027-01-06T18:00:00+00:00",
+      "actor": "Scheduler",
+      "action": "Follow-up scheduled",
+      "reason": "Pricing",
+      "status": "Upcoming",
+      "attempt": 2,
+      "simulated": true
+    },
+    {
+      "id": "0eda71db-3144-44fa-8193-e28cff733f5f",
+      "at": "2027-01-07T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Simulation clock advanced",
+      "reason": "24 hours",
+      "status": "Upcoming",
+      "attempt": 2,
+      "simulated": true
+    },
+    {
+      "id": "28adaac3-2cf4-40fd-abd0-2d77798364d9",
+      "at": "2027-01-07T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Customer reply",
+      "reason": "Thanks, I have an update.",
+      "status": "Upcoming",
+      "attempt": 2,
+      "simulated": true
+    },
+    {
+      "id": "f3e08a2b-925c-4b13-8fc4-2ce3cdf448e3",
+      "at": "2027-01-07T18:00:00+00:00",
+      "actor": "Demo reviewer",
+      "action": "Cancelled",
+      "reason": "reply",
+      "status": "Cancelled",
+      "attempt": 2,
+      "simulated": true
+    }
+  ],
+  "metrics": {
+    "Eligible": 0,
+    "Scheduled": 0,
+    "Due today": 0,
+    "Overdue": 0,
+    "Approved": 0,
+    "Cancelled": 1,
+    "Suppressed": 0,
+    "Response rate": "100.0%",
+    "Avg response": "24.0 h",
+    "Acceptance": "100.0%",
+    "Booking rate": "0.0%",
+    "Duplicates prevented": 1,
+    "Simulated follow-ups": 1,
+    "Time saved": "Unmeasured"
+  }
+}

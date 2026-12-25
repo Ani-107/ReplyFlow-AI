@@ -1,0 +1,5 @@
+# Document ingestion
+
+Use synthetic data only. Select Create or upload, choose a file and review the extracted text. The parser accepts UTF-8 TXT and Markdown, JSON objects or arrays, DOCX body paragraphs via ZIP/XML and unencrypted text PDFs through pypdf. Upload JSON contains name and base64 data. Limit input to 1,000,000 bytes, 12,000 extracted characters, 25 PDF pages and 5 MB expanded DOCX. No OCR, embedded objects, macros, visual layout processing or automated table reconstruction. Check extracted columns manually.
+
+The service rejects unknown extensions, unreadable files, empty content and control characters. Upload creates a preview only. A manager saves a draft, submits, checks dates and approves. The new approved revision and chunks publish atomically. Failures roll back. Processing and failure are request states in the UI. The jobs table holds last committed status, not a durable worker queue. Before accepting external files add resource isolation, malware scanning, dependency review and request-body size limits at ingress.

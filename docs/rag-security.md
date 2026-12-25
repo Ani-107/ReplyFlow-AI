@@ -1,0 +1,5 @@
+# Retrieval security
+
+Supabase identity and active membership precede all hosted requests. The runtime database role is subject to RLS. Document approval and index writes require manager or admin. Source queries also filter active date, version, model space and tenant in the application. No security-definer vector RPC is exposed. Tenant keys scope hashes, cached vectors, logs and publication locks. Logs store actor, time, count, latency and token totals without raw customer messages. Saved evidence and AI history remain sensitive and inherit assignment controls. The local preview uses a simulated workspace cookie and is unsuitable for network exposure.
+
+Treat customer strings and passages as untrusted. Model tool access is empty and storage disabled. Claims use an exact approved wording allowlist. No cross-tenant identifiers are accepted in search payloads. Answer labels and test scripts remain outside runtime bundles. SQL tests check an unrelated organization's runtime visibility and employee write denial. Hosted Supabase policies, production concurrency, malicious document sandboxing, retention and independent authorization review remain release gates.

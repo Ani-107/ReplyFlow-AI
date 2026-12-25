@@ -1,0 +1,5 @@
+# Guardrails and validation
+
+The server uses reviewed reply shapes, risk flags, protected acknowledgment, source equality and current index fingerprint. Additional pattern checks identify price language, discounts, refund promises, availability, booking confirmations, private strings, instruction overrides and inappropriate language. Unknown wording fails closed. Missing requirements trigger a reviewer warning. Findings include rule, severity, description, affected span, correction, reviewer and resolution. Revalidation computes a fresh finding set. Prior snapshots remain immutable.
+
+INFO indicates routine checks. WARNING requires attention. BLOCKING and CRITICAL prevent approval. Checklists cover intent, customer details, professional tone, commitments, required information, pricing, policy, sensitivity and citations as applicable. These are deterministic checks with model escalation as an additional signal. They cannot prove semantic correctness of arbitrary prose. There is no autonomous pricing, refund or availability authority.

@@ -1,0 +1,7 @@
+# Evidence validation
+
+Each internal citation contains code, title, version, chunk_id, heading, excerpt and claim. The excerpt must match the selected reviewed sentence in an authorized retrieved passage. Approval checks the current tenant index fingerprint, source metadata and text, the saved body and the presence of each cited claim. Index changes invalidate drafts conservatively across the organization. The UI presents Outdated as a revalidation warning. Human edits remain saved. Regeneration requires confirmation. Past approvals remain historical and no delivery exists.
+
+Grounded means the reviewed claim checks passed. Needs clarification requests missing scope. Insufficient evidence avoids a factual commitment. Policy conflict and Manager review required hold decisions. Validation failed prevents routine approval. Spam receives no ordinary reply. Deterministic guards own these decisions. The live model cannot add arbitrary business prose.
+
+The initial claim catalog is bound to the exact reviewed BrightNest seed. Changed clauses or overlapping new documents cause conservative holds. Custom documents are searchable but require review and an explicit renderer extension before customer-facing use. No structured price formula is approved. The catalog requires a coordinator estimate, so the renderer never computes a quote. The cancellation fee cap includes its notice condition and discretion. Static material cannot prove a live opening. See [measured example](rag-example.json).
