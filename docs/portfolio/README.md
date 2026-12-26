@@ -46,7 +46,7 @@ I separately tested two simultaneous approval requests for the same revision. On
 
 ## 6. Test the limits of the prototype
 
-The public checkout passed 168 Python and 12 browser tests locally. Seven Python checks and one browser check require private evaluation files. A separate full local run passed all 188.
+The original PDF records 180 public passes and 188 with private evaluation files. After I added the [five reliability improvements](../../README.md#five-reliability-improvements), the public checkout passed 244 Python and 12 browser tests locally. Seven Python checks and one browser check require private evaluation files. The 69 public contract checks are included in the Python count.
 
 The evaluation also exposed a measurement problem. Strict agreement changed from 248/400 to 400/400 when the scoring policy was revised after error review. That comparison cannot establish a model improvement. Fourteen response checks still flagged wording. I would have independent reviewers adjudicate those cases before evaluating unseen examples.
 

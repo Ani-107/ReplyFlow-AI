@@ -2,14 +2,15 @@
 
 **[Read the three-page portfolio case study (PDF)](docs/portfolio/ReplyFlow-AI-Case-Study.pdf)** · [How I built it](docs/portfolio/README.md) · [Run locally](#run-locally) · [Explore the documentation](docs/README.md)
 
-**Mekala Anirudh Yadav** · [@Ani-107](https://github.com/Ani-107) 
+**Mekala Anirudh Yadav** · [@Ani-107](https://github.com/Ani-107)
+
 I built ReplyFlow AI to explore a question for small service businesses. **How can a coordinator reply faster without promising a price, appointment or refund they cannot authorize?**
 
 The prototype brings customer email, business policies and human approval into one workspace. I used AI coding tools to develop the application, write regression tests and investigate failures. I chose BrightNest, a fictional cleaning company, so I could test sensitive situations without handling customer data.
 
 > **Working local prototype** · 500 synthetic inquiries across 11 categories · 16 policy documents · 256 public tests passed locally. AI and delivery are simulated. No API keys are needed.
 
-**[Reliability lab](docs/field-lab.md)** · [Public checks](checks/public-cases.jsonl) · [Five failures and fixes](docs/field/postmortem.md) · [Measured and simulated results](docs/field/results.json)
+**[Five reliability improvements](#five-reliability-improvements)** · [Reliability lab](docs/field-lab.md) · [Public checks](checks/public-cases.jsonl) · [Five failures and fixes](docs/field/postmortem.md) · [Measured and simulated results](docs/field/results.json)
 
 ![BrightNest approval queue showing an employee review for a quote and manager reviews for unconfirmed dates](docs/portfolio/approval-queue.png)
 
@@ -31,16 +32,19 @@ The sample inbox could contain an approved draft before analysis had flagged an 
 
 I moved the date check into the approval and scheduling paths and corrected the sample data initialization. On a fresh run, **all 112 blocked ordinary approval, with zero approvals or reminders left in that group**. Previously saved databases still need reconciliation. [See the regression test](services/test_audit.py) and [case study, page 3](docs/portfolio/ReplyFlow-AI-Case-Study.pdf#page=3).
 
-## What I verified
+## Five reliability improvements
 
-I added an isolated [field lab](docs/field-lab.md) to exercise failures without using a real mailbox or spending API credits. A coordinator can compare policy access across three roles. A separate MCP worker can propose a ticket change, but a human reviewer controls the decision.
+Before a pilot, I wanted to know what would happen if a policy was restricted, a ticket changed during review or a provider timed out. I built a separate [local lab](docs/field-lab.md) so I could reproduce those conditions without touching a customer mailbox.
 
-| Check | Result |
-| --- | --- |
-| Role and tenant filtering | 32/32 passed on local PostgreSQL with pgvector. All 16 expected citations and 16 neutral fallbacks matched. No unauthorized passage appeared in these examples. |
-| Structured inquiry handling | 37/37 classification and escalation contracts passed after correcting one exterior-window case. |
-| Follow-up migration | 500/500 synthetic eligibility decisions matched. A single injected mismatch blocked the parity check. No production cutover occurred. |
-| Local execution | The 69 checks took 25.76 ms at p95 on one local run. The 500 ms check budget does not establish concurrent production latency. |
+| Product question | What I built | Evidence and limits |
+| --- | --- | --- |
+| Can an employee see another team's policy? | [Tenant and role checks in PostgreSQL](supabase/migrations/20261226000001_document_access.sql) | [32 search cases](checks/public-cases.jsonl) returned 16 authorized citations and 16 neutral responses. No restricted passage appeared. |
+| Can an assistant change a ticket on its own? | [MCP proposals and human review](services/field/actions.py) | [Tests](services/test_field.py) exercise the approval boundary. A stale proposal cannot overwrite a newer decision. The tickets are local. |
+| Could a migration create unwanted reminders? | [Side-by-side eligibility checks](services/field/migration.py) | All 500 synthetic decisions matched. One deliberately changed result blocked the migration check. |
+| Is cheaper routing worth the trade-off? | [Routing, caching and fallback](services/field/router.py) | Across 1,000 simulated requests, modeled cost fell 44% while p95 stayed at 220 ms. [Experiment details](#routing-experiment) |
+| How would I catch a regression before release? | [Pull request checks](.github/workflows/quality.yml) | The [grader](services/field/gate.py) runs 32 retrieval and 37 inquiry checks. An exterior-window case exposed a classification error. [Failure analysis](docs/field/postmortem.md) |
+
+The [recorded local run](docs/field/results.json) passed all 69 checks with a p95 of 25.76 ms. This measures the offline checks on one machine. The routing experiment below uses a separate simulated clock.
 
 ### Routing experiment
 
