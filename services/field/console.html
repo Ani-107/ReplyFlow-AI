@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReplyFlow AI · Field lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162c47;font:16px/1.5 system-ui}header{padding:20px 6%;background:#122640;color:white}header b{margin-right:24px}main{max-width:1060px;margin:auto;padding:24px 4%}h1,h2{margin:0 0 10px}h2{font-size:19px}section{background:white;border:1px solid #dae3ed;border-radius:14px;padding:22px;margin:18px 0}input,select,button{font:inherit;padding:9px 12px;border:1px solid #adbdce;border-radius:7px;max-width:100%;margin:4px}button{background:#1453bd;color:white;cursor:pointer;border:none}button.reject{background:#9b3434}label{display:inline-grid;font-size:14px;color:#344f69}input{width:265px}output{display:block;padding:14px;background:#eef6fc;white-space:pre-wrap;margin-top:10px}small{color:#42617c}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;text-align:left;border-bottom:1px solid #e5edf5;overflow-wrap:anywhere}.scroll{overflow:auto}pre{white-space:pre-wrap}
+</style>
+<header><b>ReplyFlow AI</b>Field lab &nbsp; / &nbsp; Synthetic workspace only</header>
+<main><h1>Access and approval checks</h1>
+<small>Switch test identities to compare results. No real accounts, messages or refunds.</small>
+<section><h2>Policy search</h2>
+<form id="form"><label>Business<select id="tenant"><option>north</option><option>south</option></select></label>
+<label>Role<select id="role"><option>employee</option><option>manager</option><option>admin</option></select></label>
+<label>Question<input id="query" value="Budget reserve" maxlength="300" required></label><button>Search</button></form>
+<output id="answer"></output><small>Try Budget reserve, Dispatch exception or Pricing catalog.</small></section>
+<section><h2>Human approval queue</h2><p>Run the MCP client to submit a synthetic ticket change. Only the reviewer can decide.</p>
+<label>Local reviewer key<input id="key" type="password" autocomplete="off"></label><button id="load">Load queue</button>
+<p id="notice" role="status"></p><div class="scroll"><table><thead><tr><th>Ticket</th><th>Revision</th><th>Requested status</th><th>Decision</th></tr></thead><tbody id="requests"></tbody></table></div>
+<h2>Recent activity</h2><div class="scroll"><table><thead><tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Arguments</th><th>Result</th></tr></thead><tbody id="events"></tbody></table></div></section>
+<section><h2>Routing comparison</h2>1,000 simulated requests. Times and costs use a virtual clock and arbitrary units.<p><button id="bench">Run comparison</button></p><pre id="result"></pre></section></main>
+<script>
+const el=id=>document.getElementById(id)
+let seq=0
+async function lookup(){
+ const n=++seq;el("answer").textContent="Searching…"
+ const data=Object.fromEntries(["role","tenant","query"].map(k=>[k,el(k).value]))
+ const res=await fetch("/search",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})
+ const info=await res.json()
+ if(n===seq)el("answer").textContent=res.ok?[info.answer,...info.citations].join("\n"):"Check the question."
+}
+el("form").onsubmit=e=>{e.preventDefault();lookup()};el("role").onchange=el("tenant").onchange=lookup;lookup()
+function row(id,values){const r=el(id).insertRow();for(const value of values)r.insertCell().textContent=value;return r}
+async function load(path=""){
+ el("requests").replaceChildren();el("events").replaceChildren()
+ const headers={"X-Reviewer":el("key").value}
+ if(path){const d=await fetch("/queue/"+path,{method:"POST",headers});el("notice").textContent=d.ok?(await d.json()).result:"Decision denied"}
+ const res=await fetch("/queue",{headers})
+ if(!res.ok){el("notice").textContent="Reviewer key required";return}
+ if(!path)el("notice").textContent="Showing the latest 200 events"
+ const data=await res.json()
+ for(const [id,t,rev,target,state] of data.requests){
+ const cell=row("requests",[t,rev,target]).insertCell()
+ if(state!=="pending"){cell.textContent=state;continue}
+ for(const action of ["Approve","Reject"]){const b=document.createElement("button");b.className=action.toLowerCase();b.textContent=action;b.onclick=()=>load(id+"/"+b.className);cell.append(b)}}
+ for(const event of data.events)row("events",event)
+}
+el("key").oninput=()=>{el("requests").replaceChildren();el("events").replaceChildren()}
+el("load").onclick=()=>load()
+el("bench").onclick=async()=>{el("result").textContent=JSON.stringify(await (await fetch("/benchmark")).json(),null,2)}
+</script></html>

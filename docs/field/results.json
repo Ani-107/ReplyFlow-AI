@@ -1,0 +1,37 @@
+{
+  "public_cases": 69,
+  "failed_lines": [],
+  "p95_ms": 25.76,
+  "migration": {
+    "matched": 500,
+    "cutover_blocked": false,
+    "counts": {
+      "eligible": 126,
+      "Manual review only": 158,
+      "Closed or unresolved case": 216
+    },
+    "differences": []
+  },
+  "simulation": {
+    "baseline": {
+      "requests": 1000,
+      "units": 10000,
+      "attempts": 1000,
+      "failure": 60,
+      "large": 940,
+      "p95_virtual_ms": 220
+    },
+    "hardened": {
+      "requests": 1000,
+      "units": 5601,
+      "attempts": 781,
+      "fallback_attempts": 160,
+      "fallback": 160,
+      "retries": 80,
+      "large": 442,
+      "small": 199,
+      "hit": 199,
+      "p95_virtual_ms": 220
+    }
+  }
+}

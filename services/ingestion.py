@@ -101,7 +101,8 @@ def embed(texts,meter,paid=False,client=None):
             return embed(texts,meter,paid,sdk)
     out=[]
     for start in range(0,len(texts),16):
-        batch=texts[start:start+16]
+        from intelligence.privacy import redact
+        batch=[redact(text) for text in texts[start:start+16]]
         try:
             r=client.embeddings.create(model=model,input=batch,dimensions=dims)
             meter['tokens']+=r.usage.total_tokens

@@ -1,0 +1,63 @@
+name: Synthetic quality gate
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      database:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_PASSWORD: disposable-ci-only
+          POSTGRES_DB: field
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d field"
+          --health-interval 5s --health-timeout 3s --health-retries 15
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      APP_ENV: test
+      AI_MODE: mock
+      EMBEDDING_MODE: mock
+      REPLYFLOW_MODE: mock
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r field-requirements.txt && python -m pip check
+      - run: python -m pytest -q -rs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Exercise application migrations and tenant policies
+        run: |
+          npm ci --prefix apps/web --ignore-scripts
+          node apps/web/tests/postgres.mjs > /tmp/rf-pg.log 2>&1 &
+          db_pid=$!
+          trap 'kill "$db_pid" || true' EXIT
+          timeout 90 bash -c 'until grep -q listening /tmp/rf-pg.log; do sleep 1; done'
+          python services/check_database.py
+      - name: Check authorization, citations, routing, replay and approval
+        working-directory: services
+        env:
+          FIELD_DATABASE_URL: "host=127.0.0.1 user=postgres dbname=field password=disposable-ci-only"
+          FIELD_REDIS: redis://127.0.0.1:6379/0
+        run: |
+          python -m field.gate
+          python -m field.smoke
+      - name: Validate disposable field image
+        env:
+          FIELD_REVIEWER_KEY: temporary-synthetic-ci-reviewer
+        run: |
+          docker compose config --quiet
+          docker compose build field
+          docker compose run --rm --no-deps field python -c "from field.api import app; import mcp, redis"

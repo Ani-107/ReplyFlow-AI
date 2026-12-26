@@ -7,6 +7,8 @@ from .extract import local_fields
 def simulate(row,alternate=False):
     text=(row["subject"]+" "+row["body"]).lower()
     kind=predict(row)
+    if kind=="Ambiguous" and "exterior windows" in text:
+        kind="Service information"
     if re.search(r"entry code|private records|confidential information",text):kind="Service information"
     if re.search(r"money back|refund|charged twice|dispute|invoice|chargeback",text):kind="Payment"
     if re.search(r"broke|cracked|damage|furious|complaint",text):kind="Complaint"

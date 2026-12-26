@@ -7,7 +7,9 @@ I built ReplyFlow AI to explore a question for small service businesses. **How c
 
 The prototype brings customer email, business policies and human approval into one workspace. I used AI coding tools to develop the application, write regression tests and investigate failures. I chose BrightNest, a fictional cleaning company, so I could test sensitive situations without handling customer data.
 
-> **Working local prototype** · 500 synthetic inquiries across 11 categories · 16 policy documents · 180 public tests passed locally. AI and delivery are simulated. No API keys are needed.
+> **Working local prototype** · 500 synthetic inquiries across 11 categories · 16 policy documents · 256 public tests passed locally. AI and delivery are simulated. No API keys are needed.
+
+**[Reliability lab](docs/field-lab.md)** · [Public checks](checks/public-cases.jsonl) · [Five failures and fixes](docs/field/postmortem.md) · [Measured and simulated results](docs/field/results.json)
 
 ![BrightNest approval queue showing an employee review for a quote and manager reviews for unconfirmed dates](docs/portfolio/approval-queue.png)
 
@@ -31,13 +33,39 @@ I moved the date check into the approval and scheduling paths and corrected the 
 
 ## What I verified
 
+I added an isolated [field lab](docs/field-lab.md) to exercise failures without using a real mailbox or spending API credits. A coordinator can compare policy access across three roles. A separate MCP worker can propose a ticket change, but a human reviewer controls the decision.
+
+| Check | Result |
+| --- | --- |
+| Role and tenant filtering | 32/32 passed on local PostgreSQL with pgvector. All 16 expected citations and 16 neutral fallbacks matched. No unauthorized passage appeared in these examples. |
+| Structured inquiry handling | 37/37 classification and escalation contracts passed after correcting one exterior-window case. |
+| Follow-up migration | 500/500 synthetic eligibility decisions matched. A single injected mismatch blocked the parity check. No production cutover occurred. |
+| Local execution | The 69 checks took 25.76 ms at p95 on one local run. The 500 ms check budget does not establish concurrent production latency. |
+
+### Routing experiment
+
+I replayed the same 500 messages twice, with injected timeouts and transient failures. Both tiers use local rules. Costs and elapsed times below come from a virtual provider model.
+
+| Metric per 1,000 synthetic requests | Baseline | Routed |
+| --- | ---: | ---: |
+| Small-tier completions | 0 | 199 (19.9%) |
+| Cache hits | 0 | 199 (19.9%) |
+| Successful fallback responses | Disabled | 160/160 |
+| Unresolved simulated provider failures | 60 | 0 |
+| Virtual p95 latency | 220 ms | 220 ms |
+| Modeled cost units | 10,000 | 5,601 |
+
+The model used **44% fewer cost units** with **no p95 improvement**. Fallback counts include requests that bypassed the failing provider. No live cost savings or customer outcomes have been measured.
+
+### Test history
+
 | Local verification | Result | Scope |
 | --- | --- | --- |
-| Public checkout | **180 passed, 0 failed, 8 skipped** | 168 Python and 12 browser tests passed. Eight require the private evaluation files. |
-| Full local workspace | **188 passed** | Includes the eight checks omitted from the public run. |
+| Public project with the lab | **256 passed, 0 failed, 8 skipped** | 244 Python and 12 browser tests. The 69 contract checks are included. Eight require private files. |
+| Earlier case study | **180 public tests passed, 188 with private files** | The PDF documents the original application before the lab. |
 | Offline response grading | **386 of 400 cleared** | Fourteen wording flags remain. [Recorded scores](services/snapshot.json) use mock rules. |
 
-These results refer to the [tested application revision](https://github.com/Ani-107/ReplyFlow-AI/commit/b06ee1beb7f9d2852d4d392e271738bb47d88f10). The browser run used the existing local frontend build. [Verification notes](docs/portfolio/README.md#6-test-the-limits-of-the-prototype) explain the limits of the evaluation.
+The [original revision](https://github.com/Ani-107/ReplyFlow-AI/commit/b06ee1beb7f9d2852d4d392e271738bb47d88f10) remains available. The browser run used the existing local frontend build. [Verification notes](docs/portfolio/README.md#6-test-the-limits-of-the-prototype) explain the limits of the evaluation.
 
 **Next decision.** I would connect the approved draft, delivery receipt and reminder cancellation to one inquiry before a supervised pilot. I would then test whether median first-response time falls by 25% without an increase at the 90th percentile or any unauthorized sends. These are proposed targets. No live customer outcomes have been measured.
 
@@ -89,6 +117,6 @@ With the virtual environment active, run `python -m pytest -q -rs` from the root
 
 Private answer keys, split assignments, benchmark reports and generators are excluded. Seven Python checks and one browser case require those files and skip in the public checkout. The bundled score snapshot describes synthetic offline rules. It provides no live model or customer performance guarantee.
 
-[Manual GitHub Actions checks](.github/workflows/ci.yml) cover Python tests and frontend build checks. They do not deploy. Never commit customer records, local credentials or private evaluation files.
+[Pull request checks](.github/workflows/quality.yml) cover the field lab. [Manual checks](.github/workflows/ci.yml) also cover the frontend build. Neither workflow deploys. Never commit customer records, local credentials or private evaluation files.
 
 </details>

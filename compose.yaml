@@ -1,0 +1,35 @@
+name: replyflow-field
+services:
+  pg:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: field
+      POSTGRES_PASSWORD: disposable-lab-only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d field"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+    networks: [lab]
+  cache:
+    image: redis:7-alpine
+    networks: [lab]
+  field:
+    build:
+      context: .
+      dockerfile: Field.Dockerfile
+    depends_on:
+      pg:
+        condition: service_healthy
+      cache:
+        condition: service_started
+    ports: ["127.0.0.1:8100:8100"]
+    environment:
+      FIELD_DATABASE_URL: "host=pg dbname=field user=postgres password=disposable-lab-only"
+      FIELD_REDIS: redis://cache:6379/0
+      FIELD_REVIEWER_KEY: ${FIELD_REVIEWER_KEY:?Set a local reviewer key of at least 24 characters}
+    networks: [lab, local]
+networks:
+  lab:
+    internal: true
+  local: {}
