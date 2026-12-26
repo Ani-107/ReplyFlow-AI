@@ -66,7 +66,7 @@ The model used **44% fewer cost units** with **no p95 improvement**. Fallback co
 | Local verification | Result | Scope |
 | --- | --- | --- |
 | Public project with the lab | **256 passed, 0 failed, 8 skipped** | 244 Python and 12 browser tests. The 69 contract checks are included. Eight require private files. |
-| Earlier case study | **180 public tests passed, 188 with private files** | The PDF documents the original application before the lab. |
+| Original application | **180 public tests passed, 188 with private files** | Historical baseline before the five reliability improvements. |
 | Offline response grading | **386 of 400 cleared** | Fourteen wording flags remain. [Recorded scores](services/snapshot.json) use mock rules. |
 
 The [original revision](https://github.com/Ani-107/ReplyFlow-AI/commit/b06ee1beb7f9d2852d4d392e271738bb47d88f10) remains available. The browser run used the existing local frontend build. [Verification notes](docs/portfolio/README.md#6-test-the-limits-of-the-prototype) explain the limits of the evaluation.
