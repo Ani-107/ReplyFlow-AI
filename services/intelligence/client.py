@@ -6,6 +6,7 @@ from pydantic import ValidationError
 from .contracts import Plan
 from .prompts import SYSTEM
 from .extract import minimize
+from .privacy import sanitize
 
 class EvidencePlan(Plan):
     evidence_ids:list[str]
@@ -25,7 +26,7 @@ async def request_plan(row,model,meter,client=None):
         try:
             response=await asyncio.wait_for(client.responses.create(
                 model=model,store=False,tools=[],tool_choice="none",max_output_tokens=int(os.getenv("AI_MAX_OUTPUT_TOKENS","1800")),
-                input=[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps({**minimize(row),**({"requirements":row["_requirements"],"approved_evidence":row["_rag"]["sources"],"allowed_claims":row["_rag"]["citations"]} if "_rag" in row else {})})}],
+                input=[{"role":"system","content":SYSTEM},{"role":"user","content":json.dumps(sanitize({**minimize(row),**({"requirements":row["_requirements"],"approved_evidence":row["_rag"]["sources"],"allowed_claims":row["_rag"]["citations"]} if "_rag" in row else {})}))}],
                 text={"format":{"type":"json_schema","name":"inquiry_plan","strict":True,"schema":schema.model_json_schema()}}),timeout=16)
         except (APIConnectionError,asyncio.TimeoutError):
             # Ambiguous paid requests are not replayed.

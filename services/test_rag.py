@@ -81,12 +81,13 @@ def test_embedding_sdk(monkeypatch):
     def handler(req):
         data=json.loads(req.content)
         assert data['dimensions']==64
+        assert "4111" not in str(data["input"]) and "@example" not in str(data["input"])
         return httpx.Response(200,json=dict(object='list',model=data['model'],usage=dict(total_tokens=5,prompt_tokens=5),
              data=[dict(index=i,embedding=[0.125]*64,object='embedding') for i,_ in enumerate(data['input'])]))
     with OpenAI(api_key='offline-test',http_client=httpx.Client(transport=httpx.MockTransport(handler))) as client:
         meter={'tokens':0}
         with pytest.raises(HTTPException):embed(['a'],meter,False,client)
-        assert len(embed(['a']*17,meter,True,client))==17
+        assert len(embed(['a']*16+['a@example.com 4111 1111 1111 1111'],meter,True,client))==17
         assert meter['tokens']==10
 
 @pytest.mark.parametrize('key',['real','invented'])
@@ -94,13 +95,14 @@ def test_model_citation(key):
     def handler(req):
         data=json.loads(req.content)
         assert 'allowed_claims' in data['input'][1]['content']
+        assert "555" not in data['input'][1]['content'] and "[private]" in data['input'][1]['content']
         plan=dict(**simulate(ROW).model_dump(),evidence_ids=[key])
         part=dict(type='output_text',text=json.dumps(plan),annotations=[])
         return httpx.Response(200,json=dict(id='resp',object='response',created_at=0,model='fixture',status='completed',
             output=[dict(type='message',role='assistant',id='m',status='completed',content=[part])]))
     async def run():
         async with AsyncOpenAI(api_key='offline-test',http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler))) as sdk:
-            row=dict(ROW,_requirements={},_rag=dict(sources=[],citations=[dict(chunk_id='real')]))
+            row=dict(ROW,_requirements={},_rag=dict(sources=["Call +1 (202) 555-0143"],citations=[dict(chunk_id='real')]))
             return await request_plan(row,'fixture',{'attempts':0},sdk)
     if key=='real':assert asyncio.run(run())
     else:

@@ -63,7 +63,17 @@ assert client.get("/api/state").status_code==403
 as_user(outsider)
 assert client.get("/api/state").status_code==403
 as_user(admin)
-report=ok(client.post('/api/evaluations',json={'split':'validation'}))
+from pathlib import Path
+from unittest.mock import patch
+if (Path(__file__).resolve().parents[1]/'evaluation').exists():
+    report=ok(client.post('/api/evaluations',json={'split':'validation'}))
+else:
+    # Exercise access controls on a synthetic report without exposing the private suite.
+    assert client.post('/api/evaluations',json={'split':'validation'}).status_code==503
+    print('Public checkout: private worker unavailable as expected. Using a report fixture for RLS.')
+    fixture=dict(summary={'split':'validation'},cases=[dict(id='PUBLIC01',issues=['Safety'])])
+    with patch('evaluation_center.execute',return_value=fixture):
+        report=ok(client.post('/api/evaluations',json={'split':'validation'}))
 url='/api/evaluations/'+report['id']
 as_user(employee)
 assert client.get(url).status_code==403
@@ -111,6 +121,19 @@ with closing(conn()) as db,db,db.cursor() as c:
         c.execute(f"select count(*) from {table} where org_id=%s",(org,))
         assert c.fetchone()[0]==0
 print("pgvector, FTS, scoped RLS and manager indexing passed")
+with closing(conn()) as db,db,db.cursor() as c:
+    c.execute("update knowledge_documents set reader_roles=array['ADMIN'] where org_id=%s and code='BN-08' returning id",(org,))
+    doc_id=c.fetchone()[0]
+    c.execute("set local role replyflow_runtime")
+    for user,expected in [(employee,0),(manager,0),(admin,1),(other,0)]:
+        c.execute("select set_config('request.jwt.claim.sub',%s,true)",(user,))
+        for table in ['knowledge_documents','knowledge_chunks','document_ingestion_jobs']:
+            c.execute(f"select count(*) from {table} where org_id=%s and code='BN-08'",(org,))
+            assert c.fetchone()[0]==expected,table
+        c.execute("select count(*) from knowledge_document_versions where org_id=%s and document_id=%s",(org,doc_id))
+        assert c.fetchone()[0]==expected
+    db.rollback()
+print("Role-restricted documents, versions, jobs and chunks passed")
 as_user(admin)
 ok(post("manage","member",target=outsider,value="EMPLOYEE"))
 as_user(outsider)
